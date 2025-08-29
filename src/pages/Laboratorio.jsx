@@ -1,181 +1,96 @@
+import { useEffect, useState } from "react"
+
 export default function Laboratorio() {
-  const servicios = [
-    {
-      id: 1,
-      titulo: "Prótesis Fijas",
-      descripcion: "Coronas, puentes y carillas de porcelana de alta calidad",
-      imagen: "/images/fenice4.png",
-      caracteristicas: ["Materiales premium", "Garantía de calidad", "Tiempo de entrega rápido"]
-    },
-    {
-      id: 2,
-      titulo: "Prótesis Removibles",
-      descripcion: "Dentaduras completas y parciales personalizadas",
-      imagen: "/images/fenice5.png",
-      caracteristicas: ["Ajuste perfecto", "Comodidad máxima", "Durabilidad garantizada"]
-    },
-    {
-      id: 3,
-      titulo: "Ortodoncia",
-      descripcion: "Aparatos ortodónticos y alineadores transparentes",
-      imagen: "/images/fenice1.png",
-      caracteristicas: ["Tecnología 3D", "Planificación digital", "Resultados precisos"]
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+        }
+      },
+      { threshold: 0.3 },
+    )
+
+    const section = document.getElementById("dental-lab-section")
+    if (section) {
+      observer.observe(section)
     }
+
+    return () => observer.disconnect()
+  }, [])
+
+  const services = [
+    "Coronas y Puentes de Precisión",
+    "Implantes Personalizados",
+    "Aparatos Ortodónticos",
+    "Prótesis Completas y Parciales",
+    "Restauraciones Estéticas",
+    "Tecnología CAD/CAM",
   ]
 
   return (
-    <main className="min-h-screen bg-fenice-bg py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-6xl font-din-ultrablack text-fenice-dark mb-6">
-            LABORATORIO DENTAL
-          </h1>
-          <p className="text-xl text-gray-600 font-din-normal max-w-3xl mx-auto">
-            Trabajamos con los mejores materiales y tecnología de vanguardia para crear prótesis de calidad superior
-          </p>
-        </div>
+    <section
+      id="dental-lab-section"
+      className="min-h-screen w-full bg-gradient-to-br from-slate-700 via-slate-800 to-slate-900 relative overflow-hidden flex items-center justify-end"
+    >
+      <div className="absolute inset-0 opacity-30">
+        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.1),transparent_50%)]"></div>
+      </div>
 
-        {/* Servicios del Laboratorio */}
-        <div className="mb-16">
-          <h2 className="text-3xl font-din-normal text-fenice-dark mb-8 text-center">
-            Nuestros Servicios
+      <div
+        className={`relative z-10 max-w-2xl px-8 md:px-16 lg:px-24 py-16 md:py-20 lg:py-24 transition-all duration-1000 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"}`}
+      >
+        <div className="text-right">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-8 mt-8 leading-tight">
+            LABORATORIO
+            <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">DENTAL</span>
           </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {servicios.map((servicio) => (
-              <div key={servicio.id} className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-                <div className="h-48 bg-gray-200">
-                  <img 
-                    src={servicio.imagen} 
-                    alt={servicio.titulo}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-din-normal text-fenice-dark mb-3">
-                    {servicio.titulo}
-                  </h3>
-                  <p className="text-gray-600 font-din-normal mb-4">
-                    {servicio.descripcion}
-                  </p>
-                  <ul className="space-y-2">
-                    {servicio.caracteristicas.map((caracteristica, index) => (
-                      <li key={index} className="flex items-center text-sm text-gray-600 font-din-normal">
-                        <svg className="w-4 h-4 text-fenice-orange mr-2" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                        {caracteristica}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+
+          <div className="space-y-6 mb-16">
+            <p className="text-lg md:text-xl text-gray-300 leading-relaxed">
+              ¿Necesitas un trabajo de precisión y calidad excepcional para tu laboratorio? Ahora {""}
+              <span className="text-white font-semibold">FENICE LAB</span> es una realidad.
+            </p>
+
+            <p className="text-base md:text-lg text-gray-400 leading-relaxed">
+              Combinamos tecnología de vanguardia con la experiencia artesanal para crear restauraciones dentales que
+              superan las expectativas más exigentes.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-16">
+            {services.map((service, index) => (
+              <div
+                key={index}
+                className={`bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-4 transition-all duration-500 hover:bg-white/10 hover:border-white/20 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+                style={{ transitionDelay: `${index * 100}ms` }}
+              >
+                <span className="text-white text-sm md:text-base font-medium">{service}</span>
               </div>
             ))}
           </div>
-        </div>
 
-        {/* Proceso de Trabajo */}
-        <div className="mb-16">
-          <h2 className="text-3xl font-din-normal text-fenice-dark mb-8 text-center">
-            Nuestro Proceso de Trabajo
-          </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="text-center">
-              <div className="w-16 h-16 bg-fenice-orange rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-white font-din-normal text-xl font-bold">1</span>
-              </div>
-              <h3 className="text-lg font-din-normal text-fenice-dark mb-2">Consulta</h3>
-              <p className="text-gray-600 font-din-normal text-sm">
-                Evaluación inicial y planificación del tratamiento
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="w-16 h-16 bg-fenice-blue rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-white font-din-normal text-xl font-bold">2</span>
-              </div>
-              <h3 className="text-lg font-din-normal text-fenice-dark mb-2">Diseño</h3>
-              <p className="text-gray-600 font-din-normal text-sm">
-                Creación digital del diseño personalizado
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="w-16 h-16 bg-fenice-dark rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-white font-din-normal text-xl font-bold">3</span>
-              </div>
-              <h3 className="text-lg font-din-normal text-fenice-dark mb-2">Fabricación</h3>
-              <p className="text-gray-600 font-din-normal text-sm">
-                Producción con materiales de alta calidad
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="w-16 h-16 bg-fenice-orange rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-white font-din-normal text-xl font-bold">4</span>
-              </div>
-              <h3 className="text-lg font-din-normal text-fenice-dark mb-2">Entrega</h3>
-              <p className="text-gray-600 font-din-normal text-sm">
-                Instalación y ajuste final
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Tecnología */}
-        <div className="mb-16">
-          <h2 className="text-3xl font-din-normal text-fenice-dark mb-8 text-center">
-            Tecnología de Vanguardia
-          </h2>
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-white rounded-lg shadow-lg p-8">
-              <h3 className="text-2xl font-din-normal text-fenice-dark mb-4">
-                Diseño Digital
-              </h3>
-              <ul className="space-y-3 text-gray-600 font-din-normal">
-                <li>• Software CAD/CAM avanzado</li>
-                <li>• Escaneo 3D de precisión</li>
-                <li>• Simulación virtual de resultados</li>
-                <li>• Comunicación directa con el odontólogo</li>
-              </ul>
-            </div>
-            <div className="bg-white rounded-lg shadow-lg p-8">
-              <h3 className="text-2xl font-din-normal text-fenice-dark mb-4">
-                Materiales Premium
-              </h3>
-              <ul className="space-y-3 text-gray-600 font-din-normal">
-                <li>• Porcelana de alta resistencia</li>
-                <li>• Zirconio de grado médico</li>
-                <li>• Resinas biocompatibles</li>
-                <li>• Metales nobles certificados</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* CTA Section */}
-        <div className="text-center">
-          <h2 className="text-3xl font-din-normal text-fenice-dark mb-6">
-            ¿Necesitas servicios de laboratorio?
-          </h2>
-          <p className="text-gray-600 font-din-normal mb-8 max-w-2xl mx-auto">
-            Contáctanos para consultar precios, disponibilidad y programar tu cita
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="https://wa.me/1234567890?text=Hola,%20quiero%20información%20sobre%20servicios%20de%20laboratorio%20dental"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block bg-fenice-orange text-white px-8 py-4 text-lg font-din-normal hover:bg-[#b87a35] transition-colors rounded-lg"
-            >
-              Consultar por WhatsApp
-            </a>
-            <a
-              href="/informacion"
-              className="inline-block bg-fenice-dark text-white px-8 py-4 text-lg font-din-normal hover:bg-[#2a2b32] transition-colors rounded-lg"
-            >
-              Ver Información de Contacto
-            </a>
+          <div className="flex flex-col sm:flex-row gap-4 justify-end mb-8">
+            <button className="bg-gradient-to-r from-blue-500 to-cyan-400 text-white px-8 py-3 rounded-lg font-semibold hover:from-blue-600 hover:to-cyan-500 transition-all duration-300 transform hover:scale-105 shadow-lg">
+              Solicitar Cotización
+            </button>
+            <button className="border border-white/30 text-white px-8 py-3 rounded-lg font-semibold hover:bg-white/10 transition-all duration-300">
+              Ver Portafolio
+            </button>
           </div>
         </div>
       </div>
-    </main>
+
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+        <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
+          <div className="w-1 h-3 bg-white/50 rounded-full mt-2 animate-bounce"></div>
+        </div>
+      </div>
+    </section>
   )
 }
 
