@@ -58,7 +58,6 @@ yarn lint
 
 ```
 ├── public/
-│   ├── index.html
 │   └── images/             # Imágenes del proyecto
 ├── src/
 │   ├── components/
@@ -71,15 +70,16 @@ yarn lint
 │   ├── App.jsx             # Componente principal con routing
 │   ├── main.jsx            # Punto de entrada
 │   └── index.css           # Estilos globales
+├── index.html               # HTML raíz usado por Vite
 ├── package.json
 ├── vite.config.js          # Configuración de Vite
 ├── tailwind.config.js      # Configuración de Tailwind CSS
 └── README.md
 ```
 
-### 🌐 Dominio
+### 🌐 Puertos
 
-El sitio está configurado para desplegarse en: **feniceinstituto.com.ar**
+Por defecto este proyecto abre en `http://localhost:3000` (configurado en `vite.config.js`).
 
 ### 🛠️ Tecnologías
 
