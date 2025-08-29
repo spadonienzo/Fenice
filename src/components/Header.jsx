@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { Search, Menu, X } from 'lucide-react'
 import { useState } from 'react'
 
@@ -15,53 +14,53 @@ export default function Header() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center">
-            <Link to="/">
+            <a href="#inicio">
               <img 
                 src="/images/fenice-logo.png" 
                 alt="FENICE - Diagnóstico por Imágenes" 
                 className="h-[140px] w-auto" 
               />
-            </Link>
+            </a>
           </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            <Link
-              to="/"
+            <a
+              href="#inicio"
               className="bg-fenice-dark text-white px-4 py-2 text-sm font-din-normal hover:bg-[#2a2b32] transition-colors"
             >
               INICIO
-            </Link>
-            <Link
-              to="/diagnostico"
+            </a>
+            <a
+              href="#diagnostico"
               className="text-fenice-dark font-din-normal text-sm hover:text-fenice-orange transition-colors"
             >
               DIAGNÓSTICO
               <br />
               POR IMÁGENES
-            </Link>
-            <Link
-              to="/profesionales"
+            </a>
+            <a
+              href="#profesionales"
               className="text-fenice-blue font-finland text-sm hover:text-fenice-orange transition-colors"
             >
               PROFESIONALES
               <br />Y CONSULTORIOS
-            </Link>
-            <Link
-              to="/informacion"
+            </a>
+            <a
+              href="#informacion"
               className="text-fenice-dark font-din-normal text-sm hover:text-fenice-orange transition-colors"
             >
               INFORMACIÓN
               <br />Y CONTACTO
-            </Link>
-            <Link
-              to="/laboratorio"
+            </a>
+            <a
+              href="#laboratorio"
               className="text-fenice-dark font-din-normal text-sm hover:text-fenice-orange transition-colors"
             >
               LABORATORIO
               <br />
               DENTAL
-            </Link>
+            </a>
           </nav>
 
           {/* Search Icon */}
@@ -83,41 +82,41 @@ export default function Header() {
             {isMenuOpen && (
               <div className="md:hidden absolute top-full left-0 right-0 bg-white shadow-lg border-t">
                 <nav className="px-4 py-6 space-y-4">
-                  <Link
-                    to="/"
+                  <a
+                    href="#inicio"
                     onClick={() => setIsMenuOpen(false)}
                     className="block bg-fenice-dark text-white px-4 py-2 text-sm font-din-normal hover:bg-[#2a2b32] transition-colors"
                   >
                     INICIO
-                  </Link>
-                  <Link
-                    to="/diagnostico"
+                  </a>
+                  <a
+                    href="#diagnostico"
                     onClick={() => setIsMenuOpen(false)}
                     className="block text-fenice-dark font-din-normal text-sm hover:text-fenice-orange transition-colors py-2"
                   >
                     DIAGNÓSTICO POR IMÁGENES
-                  </Link>
-                  <Link
-                    to="/profesionales"
+                  </a>
+                  <a
+                    href="#profesionales"
                     onClick={() => setIsMenuOpen(false)}
                     className="block text-fenice-blue font-finland text-sm hover:text-fenice-orange transition-colors py-2"
                   >
                     PROFESIONALES Y CONSULTORIOS
-                  </Link>
-                  <Link
-                    to="/informacion"
+                  </a>
+                  <a
+                    href="#informacion"
                     onClick={() => setIsMenuOpen(false)}
                     className="block text-fenice-dark font-din-normal text-sm hover:text-fenice-orange transition-colors py-2"
                   >
                     INFORMACIÓN Y CONTACTO
-                  </Link>
-                  <Link
-                    to="/laboratorio"
+                  </a>
+                  <a
+                    href="#laboratorio"
                     onClick={() => setIsMenuOpen(false)}
                     className="block text-fenice-dark font-din-normal text-sm hover:text-fenice-orange transition-colors py-2"
                   >
                     LABORATORIO DENTAL
-                  </Link>
+                  </a>
                 </nav>
               </div>
             )}
