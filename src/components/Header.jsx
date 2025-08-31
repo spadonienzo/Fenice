@@ -1,12 +1,12 @@
-import { Search, Menu, X } from 'lucide-react'
-import { useState } from 'react'
+import { Search, Menu, X } from "lucide-react";
+import { useState } from "react";
 
 export default function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen)
-  }
+    setIsMenuOpen(!isMenuOpen);
+  };
 
   return (
     <header className="bg-white shadow-sm relative z-50">
@@ -15,10 +15,10 @@ export default function Header() {
           {/* Logo */}
           <div className="flex items-center">
             <a href="#inicio">
-              <img 
-                src="/images/fenice-logo.png" 
-                alt="FENICE - Diagnóstico por Imágenes" 
-                className="h-[140px] w-auto" 
+              <img
+                src="/images/fenice-logo.png"
+                alt="FENICE - Diagnóstico por Imágenes"
+                className="h-[140px] w-auto"
               />
             </a>
           </div>
@@ -66,61 +66,65 @@ export default function Header() {
           {/* Search Icon */}
           <div className="flex items-center space-x-4">
             <Search className="h-6 w-6 text-fenice-dark cursor-pointer hover:text-fenice-orange transition-colors" />
-            
+
             {/* Mobile Menu Button */}
             <button
               onClick={toggleMenu}
               className="md:hidden p-2 text-fenice-dark hover:text-fenice-orange transition-colors"
               aria-label="Toggle menu"
             >
-              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {isMenuOpen ? (
+                <X className="h-6 w-6" />
+              ) : (
+                <Menu className="h-6 w-6" />
+              )}
             </button>
           </div>
         </div>
 
-                    {/* Mobile Navigation */}
-            {isMenuOpen && (
-              <div className="md:hidden absolute top-full left-0 right-0 bg-white shadow-lg border-t">
-                <nav className="px-4 py-6 space-y-4">
-                  <a
-                    href="#inicio"
-                    onClick={() => setIsMenuOpen(false)}
-                    className="block bg-fenice-dark text-white px-4 py-2 text-sm font-din-normal hover:bg-[#2a2b32] transition-colors"
-                  >
-                    INICIO
-                  </a>
-                  <a
-                    href="#diagnostico"
-                    onClick={() => setIsMenuOpen(false)}
-                    className="block text-fenice-dark font-din-normal text-sm hover:text-fenice-orange transition-colors py-2"
-                  >
-                    DIAGNÓSTICO POR IMÁGENES
-                  </a>
-                  <a
-                    href="#profesionales"
-                    onClick={() => setIsMenuOpen(false)}
-                    className="block text-fenice-blue font-finland text-sm hover:text-fenice-orange transition-colors py-2"
-                  >
-                    PROFESIONALES Y CONSULTORIOS
-                  </a>
-                  <a
-                    href="#informacion"
-                    onClick={() => setIsMenuOpen(false)}
-                    className="block text-fenice-dark font-din-normal text-sm hover:text-fenice-orange transition-colors py-2"
-                  >
-                    INFORMACIÓN Y CONTACTO
-                  </a>
-                  <a
-                    href="#laboratorio"
-                    onClick={() => setIsMenuOpen(false)}
-                    className="block text-fenice-dark font-din-normal text-sm hover:text-fenice-orange transition-colors py-2"
-                  >
-                    LABORATORIO DENTAL
-                  </a>
-                </nav>
-              </div>
-            )}
+        {/* Mobile Navigation */}
+        {isMenuOpen && (
+          <div className="md:hidden absolute top-full left-0 right-0 bg-white shadow-lg border-t">
+            <nav className="px-4 py-6 space-y-4">
+              <a
+                href="#inicio"
+                onClick={() => setIsMenuOpen(false)}
+                className="block bg-fenice-dark text-white px-4 py-2 text-sm font-din-normal hover:bg-[#2a2b32] transition-colors"
+              >
+                INICIO
+              </a>
+              <a
+                href="#diagnostico"
+                onClick={() => setIsMenuOpen(false)}
+                className="block text-fenice-dark font-din-normal text-sm hover:text-fenice-orange transition-colors py-2"
+              >
+                DIAGNÓSTICO POR IMÁGENES
+              </a>
+              <a
+                href="#profesionales"
+                onClick={() => setIsMenuOpen(false)}
+                className="block text-fenice-blue font-finland text-sm hover:text-fenice-orange transition-colors py-2"
+              >
+                PROFESIONALES Y CONSULTORIOS
+              </a>
+              <a
+                href="#informacion"
+                onClick={() => setIsMenuOpen(false)}
+                className="block text-fenice-dark font-din-normal text-sm hover:text-fenice-orange transition-colors py-2"
+              >
+                INFORMACIÓN Y CONTACTO
+              </a>
+              <a
+                href="#laboratorio"
+                onClick={() => setIsMenuOpen(false)}
+                className="block text-fenice-dark font-din-normal text-sm hover:text-fenice-orange transition-colors py-2"
+              >
+                LABORATORIO DENTAL
+              </a>
+            </nav>
+          </div>
+        )}
       </div>
     </header>
-  )
+  );
 }
